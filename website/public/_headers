@@ -1,0 +1,6 @@
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+/releases/latest.json
+  Cache-Control: no-cache
+/documents/*
+  Cache-Control: public, max-age=300
