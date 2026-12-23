@@ -9,7 +9,24 @@
   :root { --bg:#071336; --surface:#0c1c4a; --fg:#eaf0ff; --muted:#a3b0d6; --line:#1d2f6b; --accent:#6bb3ff; --on-accent:#071336; --mint:#3ddbb0; }
 }
 html { scroll-behavior: smooth; }
-body { background: var(--bg); color: var(--fg); font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height: 1.6; }
+body { background: var(--bg); color: var(--fg); font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height: 1.6; -webkit-font-smoothing: antialiased; }
 section[id] { scroll-margin-top: 5rem; }
+::selection { background: color-mix(in srgb, var(--accent) 30%, transparent); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+.hero-glow {
+  background:
+    radial-gradient(60rem 28rem at 85% -10%, color-mix(in srgb, var(--accent) 20%, transparent), transparent 70%),
+    radial-gradient(36rem 22rem at 0% 0%, color-mix(in srgb, var(--mint) 12%, transparent), transparent 70%);
+}
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; border-radius: 9999px; padding: .75rem 1.5rem; font-weight: 500; transition: transform .15s ease, box-shadow .15s ease, background-color .15s ease; }
+.btn:hover { transform: translateY(-1px); }
+.btn-primary { background: var(--accent); color: var(--on-accent); box-shadow: 0 10px 28px -10px color-mix(in srgb, var(--accent) 70%, transparent); }
+.btn-ghost { border: 1px solid var(--line); }
+.btn-ghost:hover { background: var(--surface); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .btn { transition: none; }
+  .btn:hover { transform: none; }
+}
