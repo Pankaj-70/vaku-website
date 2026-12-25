@@ -11,6 +11,7 @@ function Rich({ text }: { text: string }) {
 export default function LegalPage({ id, doc }: { id: LegalDocId; doc: LegalDoc }) {
   useEffect(() => { document.title = `${doc.title} | Vaku`; }, [doc.title]);
   const pdf = getDocumentPdfUrl(id);
+  console.log(pdf, ' sdfsd');
   return (
     <article className="mx-auto max-w-3xl px-5 py-16">
       <h1 className="text-4xl font-semibold tracking-tight">{doc.title}</h1>
