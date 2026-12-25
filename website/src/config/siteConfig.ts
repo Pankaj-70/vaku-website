@@ -4,7 +4,7 @@ export const siteConfig = {
   name: "Vaku",
   url: (env.VITE_SITE_URL as string | undefined) ?? "https://vaku.example.com",
   releaseManifestUrl: (env.VITE_RELEASE_MANIFEST_URL as string | undefined) ?? "/releases/latest.json",
-  docsBaseUrl: (env.VITE_DOCS_BASE_URL as string | undefined) ?? "",
+  docsBaseUrl: "https://vaku-website.vercel.app/documents",
   supportEmail: (env.VITE_SUPPORT_EMAIL as string | undefined) ?? "",
   feedbackUrl: (env.VITE_FEEDBACK_URL as string | undefined) ?? "",
   social: [
