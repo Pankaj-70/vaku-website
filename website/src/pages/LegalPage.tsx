@@ -16,7 +16,32 @@ export default function LegalPage({ id, doc }: { id: LegalDocId; doc: LegalDoc }
       <h1 className="text-4xl font-semibold tracking-tight">{doc.title}</h1>
       <p className="mt-2 text-sm text-muted">Last updated: {siteConfig.legalUpdated}</p>
       <p className="mt-4 rounded-xl border border-line p-4 text-sm"><Rich text={doc.intro} /></p>
-      {pdf && <a href={pdf} className="mt-4 inline-flex items-center gap-2 text-accent underline" rel="noopener noreferrer"><FileText size={16} aria-hidden /> Download as PDF</a>}
+      {pdf && (
+        <section className="mt-8">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+            <h2 className="text-xl font-semibold">
+              Download {doc.title}
+            </h2>
+
+            <a
+              href={pdf}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 text-accent underline"
+            >
+              <FileText size={16} aria-hidden />
+              Open / Download PDF
+            </a>
+          </div>
+
+          <iframe
+            src={pdf}
+            title={`${doc.title} PDF`}
+            className="w-full rounded-xl border border-line bg-white"
+            style={{ height: "800px" }}
+          />
+        </section>
+      )}
       {doc.sections.map((s) => (
         <section key={s.heading} className="mt-10">
           <h2 className="text-xl font-semibold">{s.heading}</h2>
