@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import BetaBadge from "./BetaBadge";
@@ -17,6 +17,15 @@ const links = [
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const { pathname } = useLocation();
+  // Starts hidden on the home page so the button doesn't flash before the hero is measured.
+  const [heroCta, setHeroCta] = useState(pathname === "/");
+  useEffect(() => {
+    const cta = document.querySelector("[data-hero-cta]");
+    if (!cta) { setHeroCta(false); return; }
+    const seen = new IntersectionObserver(([e]) => setHeroCta(e.isIntersecting), { rootMargin: "-65px 0px 0px 0px" });
+    seen.observe(cta);
+    return () => seen.disconnect();
+  }, [pathname]);
   // Links that jump to a section of the home page only show on the home page.
   const shown = pathname === "/" ? links : links.filter((l) => !l.to.includes("#"));
   return (
@@ -31,7 +40,7 @@ export default function Navbar() {
           ))}
         </ul>
         <div className="flex items-center gap-2">
-          <Link to="/#download" className="rounded-full bg-accent px-4 py-2 text-sm font-medium text-on-accent">Download app</Link>
+          <Link to="/#download" className={`btn btn-gradient nav-dl ${heroCta ? "is-hidden" : ""}`}>Download app</Link>
           <button className="p-2 lg:hidden" aria-expanded={open} aria-controls="mobile-menu" aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen(!open)}>
             {open ? <X size={22} /> : <Menu size={22} />}
           </button>

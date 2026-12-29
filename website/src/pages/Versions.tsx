@@ -26,7 +26,7 @@ function Entry({ version, releaseDate, releaseNotes, latest }: { version: string
       )}
       <h3 className="mt-6 font-semibold">What changed</h3>
       <ul className="mt-2 list-disc space-y-1 pl-5">{releaseNotes.map((n) => <li key={n}>{n}</li>)}</ul>
-      {latest && !latest.isPlaceholder && <Link to="/#download" className="btn btn-primary mt-6">Go to download</Link>}
+      {latest && !latest.isPlaceholder && <Link to="/#download" className="btn btn-gradient mt-6">Go to download</Link>}
     </article>
   );
 }

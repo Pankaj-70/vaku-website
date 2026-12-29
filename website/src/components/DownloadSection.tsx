@@ -33,7 +33,7 @@ export default function DownloadSection() {
   return (
     <section id="download" className="mx-auto max-w-6xl px-5 py-20">
       <h2 className="text-3xl font-semibold tracking-tight md:text-4xl">Download Vaku for Android</h2>
-      <div className="mt-8 overflow-hidden rounded-3xl bg-surface p-6 text-white shadow-[0_30px_80px_-30px_rgba(30,92,251,0.5)] md:p-10" aria-live="polite">
+      <div className="mt-8 overflow-hidden rounded-3xl bg-surface p-6 text-white md:p-10" aria-live="polite">
         {state.status === "loading" && (
           <div className="animate-pulse space-y-4" aria-label="Loading the latest release">
             <div className="h-12 w-48 rounded-xl bg-white/10" />
@@ -74,7 +74,7 @@ function Ready({ r }: { r: Release }) {
         {r.isPlaceholder ? (
           <p className="mt-8 rounded-xl border border-white/20 p-4 text-sm text-white/80">The first release has not been published yet. Check back soon.</p>
         ) : (
-          <a href={r.apkUrl} download className="btn mt-8 bg-[#6bb3ff] text-[#071336] shadow-[0_10px_28px_-10px_rgba(107,179,255,0.8)]">
+          <a href={r.apkUrl} download className="btn btn-gradient mt-8">
             <Download size={18} aria-hidden /> Download APK
           </a>
         )}

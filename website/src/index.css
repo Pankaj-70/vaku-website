@@ -19,6 +19,8 @@ section[id] { scroll-margin-top: 5rem; }
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; border-radius: 9999px; padding: .75rem 1.5rem; font-weight: 500; transition: transform .15s ease, box-shadow .15s ease, background-color .15s ease; }
 .btn:hover { transform: translateY(-1px); }
 .btn-primary { background: var(--accent); color: var(--on-accent); box-shadow: 0 10px 28px -10px color-mix(in srgb, var(--accent) 70%, transparent); }
+/* Same blue to mint as the welcome screen button in the app. */
+.btn-gradient { background: linear-gradient(90deg, var(--accent), var(--mint)); color: #121212; font-weight: 600; }
 .btn-ghost { border: 1px solid var(--line); }
 .btn-ghost:hover { background: var(--surface); }
 
@@ -27,3 +29,19 @@ section[id] { scroll-margin-top: 5rem; }
   .btn { transition: none; }
   .btn:hover { transform: none; }
 }
+/* Header download button: out of the way while the hero's own button is on screen. Its space is kept, so nothing jumps. */
+.nav-dl { padding: .5rem 1rem; font-size: .875rem; transition: opacity .35s ease, transform .35s ease, visibility .35s; }
+.nav-dl.is-hidden { opacity: 0; visibility: hidden; transform: translateY(-.5rem); }
+
+/* The first section fills exactly one screen below the 65px header. */
+.hero { display: flex; flex-direction: column; gap: 1.5rem; height: calc(100svh - 65px); min-height: 36rem; padding-top: 1.5rem; }
+/* Cuts the phone at the bottom edge only, so its glow is never sliced at the sides. */
+.hero-phone { flex: 1; min-height: 0; clip-path: inset(-100px -100vw 0); }
+.hero-phone > div { width: min(16rem, 72%); }
+@media (min-width: 1024px) {
+  .hero { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: minmax(0, 1fr); gap: 3rem; min-height: 30rem; padding-block: 2rem; }
+  .hero-phone { container-type: size; display: flex; align-items: center; align-self: stretch; clip-path: none; }
+  /* Sized from the free height, so the whole phone always shows. */
+  .hero-phone > div { width: min(19rem, 100cqw, 45cqh); }
+}
+@media (prefers-reduced-motion: reduce) { .nav-dl { transition: none; } }

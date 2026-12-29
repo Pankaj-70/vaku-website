@@ -1,0 +1,14 @@
+/* Plain CSS on purpose: the card's layout does not depend on generated utility classes. */
+.av { grid-column: 1 / -1; display: flex; flex-direction: column; align-items: center; gap: 1.5rem; padding: 2rem; border-radius: 2rem; background: var(--surface); text-align: center; }
+.av-big { width: 8rem; height: 8rem; flex: none; border-radius: 50%; outline: 4px solid var(--mint); outline-offset: 4px; }
+.av-copy { flex: 1; }
+.av-copy h3 { font-size: 1.5rem; font-weight: 600; }
+.av-copy p { margin-top: .5rem; min-height: 3.2em; font-size: 1.125rem; color: var(--accent); }
+.av-list { display: grid; grid-template-columns: repeat(6, minmax(0, 2.75rem)); justify-content: center; gap: .5rem; width: 100%; }
+.av-list button { display: block; width: 100%; border-radius: 50%; cursor: pointer; transition: transform .2s; }
+.av-list button:hover { transform: scale(1.1); }
+.av-list button[aria-pressed="true"] { outline: 3px solid var(--mint); outline-offset: 2px; }
+.av-list img { width: 100%; aspect-ratio: 1; border-radius: 50%; }
+@media (min-width: 640px) { .av-list { grid-template-columns: repeat(9, 2.75rem); width: auto; } }
+@media (min-width: 1024px) { .av { flex-direction: row; gap: 2rem; text-align: left; } .av-list { flex: none; } }
+@media (prefers-reduced-motion: reduce) { .av-list button { transition: none; } }
