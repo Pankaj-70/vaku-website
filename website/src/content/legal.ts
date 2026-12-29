@@ -113,7 +113,7 @@ export const privacyPolicy: LegalDoc = {
       heading: "9. Your rights and choices",
       body: [
         "Depending on where you live, for example under India's Digital Personal Data Protection Act, 2023, the EU/UK GDPR, or similar laws, you may have the right to access the personal data we hold about you and get a copy; correct inaccurate data or change your password in the app; ask us to delete your account and associated data; withdraw consent; object to or restrict certain processing; and make a complaint to your local data protection authority.",
-        "To exercise any right, email [CONFIRM: privacy contact email] from the address registered to your account. We may need to verify your identity and will respond within the time required by law and in any event within [CONFIRM: response timeframe].",
+        "To exercise any right, email support@vaku.cc from the address registered to your account. We may need to verify your identity and will respond within the time required by law and in any event within [CONFIRM: response timeframe].",
         "Grievance / Data Protection contact: [CONFIRM: name, title, email and address]."
       ]
     },
@@ -140,7 +140,7 @@ export const privacyPolicy: LegalDoc = {
       body: [
         "[CONFIRM: legal name of operator]",
         "[CONFIRM: registered/business address]",
-        "Email: [CONFIRM: privacy contact email]"
+        "Email: support@vaku.cc"
       ]
     }
   ]
@@ -180,7 +180,7 @@ export const terms: LegalDoc = {
       heading: "3. Your account",
       body: [
         "You must provide a valid email address and keep your details accurate.",
-        "You are responsible for keeping your password confidential and for everything that happens under your account. Tell us promptly at [CONFIRM: support email] if you suspect unauthorised access.",
+        "You are responsible for keeping your password confidential and for everything that happens under your account. Tell us promptly at support@vaku.cc if you suspect unauthorised access.",
         "One person per account. Do not share or sell your account.",
         "We may suspend or refuse accounts that breach these Terms or that we reasonably believe are compromised."
       ]
@@ -260,7 +260,7 @@ export const terms: LegalDoc = {
       heading: "12. Ending your use",
       body: [
         "By you: You can stop using the Service at any time by signing out and uninstalling the app.",
-        "To delete your account and the data we hold about you, email [CONFIRM: privacy contact email] from your registered address [CONFIRM: confirm whether an in-app Delete account option exists]. See the Privacy Policy for what is deleted.",
+        "To delete your account and the data we hold about you, email support@vaku.cc from your registered address [CONFIRM: confirm whether an in-app Delete account option exists]. See the Privacy Policy for what is deleted.",
         "By us: We may suspend or end your access immediately if you breach these Terms or the law, if your use harms the Service or others, if required by law, or if we stop offering the Service. Where reasonable we will give you notice and, if possible, a chance to export or retain your tags.",
         "Sections that by their nature should survive termination, including 4.2 as to retained copies, 10, 13, 14, 15 and 16, will survive."
       ]
@@ -291,7 +291,7 @@ export const terms: LegalDoc = {
       body: [
         "These Terms are governed by the laws of [CONFIRM: governing country, proposed India], without regard to conflict-of-law rules.",
         "The courts at [CONFIRM: city and state] will have exclusive jurisdiction, except that you may bring a claim in the courts of your place of residence if mandatory consumer law gives you that right.",
-        "We encourage you to contact us first at [CONFIRM: support email] so we can try to resolve the issue informally."
+        "We encourage you to contact us first at support@vaku.cc so we can try to resolve the issue informally."
       ]
     },
     {
@@ -315,7 +315,7 @@ export const terms: LegalDoc = {
       body: [
         "[CONFIRM: legal name of operator]",
         "[CONFIRM: registered/business address]",
-        "Support: [CONFIRM: support email]",
+        "Support: support@vaku.cc",
         "Privacy: [CONFIRM: privacy email]"
       ]
     }

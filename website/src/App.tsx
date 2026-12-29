@@ -8,6 +8,7 @@ import PrivacyPolicy from "./pages/PrivacyPolicy";
 import TermsAndConditions from "./pages/TermsAndConditions";
 import Versions from "./pages/Versions";
 import Support from "./pages/Support";
+import FeaturesPage from "./pages/Features";
 import NotFound from "./pages/NotFound";
 
 function ScrollToHash() {
@@ -29,6 +30,7 @@ export default function App() {
         <main id="main">
           <Routes>
             <Route path="/" element={<Home />} />
+            <Route path="/features" element={<FeaturesPage />} />
             <Route path="/versions" element={<Versions />} />
             <Route path="/privacy-policy" element={<PrivacyPolicy />} />
             <Route path="/terms-and-conditions" element={<TermsAndConditions />} />

@@ -4,7 +4,7 @@
   --color-muted: var(--muted); --color-line: var(--line); --color-accent: var(--accent);
   --color-on-accent: var(--on-accent); --color-mint: var(--mint);
 }
-:root { color-scheme:dark; --bg:#121212; --surface:#1c1c1c; --fg:#e9f0ff; --muted:#a8c6ff; --line:#2e2e2e; --accent:#6bb3ff; --on-accent:#07102f; --mint:#3ddbb0; }
+:root { color-scheme:dark; --bg:#121212; --surface:#1c1c1c; --fg:#e9f0ff; --muted:#a8c6ff; --line:#2e2e2e; --accent:#6bb3ff; --on-accent:#07102f; --mint:#3ddbb0; --bezel:.022; --rim:#5b6375; }
 html { scroll-behavior: smooth; }
 body { background: var(--bg); color: var(--fg); font-family: "Sora Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height: 1.6; -webkit-font-smoothing: antialiased; }
 section[id] { scroll-margin-top: 5rem; }

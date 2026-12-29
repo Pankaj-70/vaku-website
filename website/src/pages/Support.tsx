@@ -1,41 +1,60 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { siteConfig } from "../config/siteConfig";
 
-const card = "flex flex-col items-center gap-4 rounded-[2rem] bg-surface p-8 text-center";
+const uses = [
+  ["Servers", "Moving beyond the free tier, so there is more room for everyone."],
+  ["Search", "The computing that finds your photo from the words you type."],
+  ["Upkeep", "Storage and the other running costs that keep Vaku online."],
+];
 
 export default function Support() {
-  const { qrImage, id } = siteConfig.upi;
+  const [shared, setShared] = useState("");
   useEffect(() => { document.title = "Support Vaku"; }, []);
 
+  const share = () => {
+    const url = window.location.origin;
+    if (navigator.share) navigator.share({ title: "Vaku", url }).catch(() => {});
+    else navigator.clipboard.writeText(url).then(() => setShared("Link copied"), () => setShared(url));
+  };
+
   return (
-    <div className="mx-auto max-w-3xl px-5 py-16">
-      <h1 className="text-4xl font-extrabold tracking-tight md:text-5xl">Help us keep Vaku growing</h1>
-      <p className="mt-4 max-w-xl text-xl text-muted">Your support helps cover server costs, development and future improvements.</p>
-      <p className="mt-4 max-w-xl">Vaku currently runs on free-tier servers. Please support us so we can afford the servers we need and give you a free premium experience.</p>
+    <div className="mx-auto max-w-5xl px-5 py-12">
+      <header className="relative overflow-hidden rounded-[2.5rem] bg-[#181818] px-6 py-16 text-center text-white md:px-12 md:py-20">
+        <div aria-hidden className="absolute -top-40 left-1/2 size-[34rem] max-w-none -translate-x-1/2 rounded-full bg-[#ffdd00]/25 blur-3xl" />
+        <div className="relative">
+          <h1 className="mx-auto max-w-2xl text-4xl font-extrabold tracking-tight md:text-6xl">Help us keep Vaku growing</h1>
+          <p className="mx-auto mt-5 max-w-xl text-lg text-white/75">Vaku runs on free-tier servers today. Your support helps us afford better ones and give you a free premium experience.</p>
+          <a href={siteConfig.coffeeUrl} target="_blank" rel="noopener noreferrer" className="mt-9 inline-block rounded-xl transition hover:-translate-y-1 hover:shadow-[0_16px_45px_-10px_rgba(255,221,0,0.7)]">
+            <img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" width={260} height={73} className="h-auto w-[16.25rem]" />
+          </a>
+          <p className="mt-4 text-sm text-white/60">Opens buymeacoffee.com in a new tab.</p>
+        </div>
+      </header>
 
-      <div className="mt-10 grid gap-5 md:grid-cols-2">
-        <section className={card}>
-          <h2 className="text-2xl font-semibold">In India</h2>
-          {qrImage ? (
-            <img src={qrImage} alt="UPI QR code to support Vaku" className="w-56 rounded-2xl bg-white p-3" />
-          ) : (
-            <div className="grid size-56 place-items-center rounded-2xl border-2 border-dashed border-line text-muted">UPI QR code coming soon</div>
-          )}
-          <p className="text-muted">{qrImage ? "Scan with any UPI app." : "UPI support is being set up."}</p>
-          {id && (
-            <>
-              <p className="break-all font-semibold">{id}</p>
-              <a className="btn btn-primary md:hidden" href={`upi://pay?pa=${encodeURIComponent(id)}&pn=Vaku&cu=INR`}>Pay with a UPI app</a>
-            </>
-          )}
-        </section>
+      <section className="mt-16">
+        <h2 className="text-3xl font-semibold tracking-tight">Where your support goes</h2>
+        <div className="mt-6 grid gap-4 md:grid-cols-3">
+          {uses.map(([title, text]) => (
+            <div key={title} className="rounded-3xl border border-line border-t-4 border-t-[#ffdd00] p-6">
+              <h3 className="text-xl font-semibold">{title}</h3>
+              <p className="mt-2 text-muted">{text}</p>
+            </div>
+          ))}
+        </div>
+      </section>
 
-        <section className={`${card} justify-center`}>
-          <h2 className="text-2xl font-semibold">Outside India</h2>
-          <p className="rounded-full border border-line px-5 py-2 font-semibold">Coming soon</p>
-          <p className="text-muted">We’re planning to add Buy Me a Coffee.</p>
-        </section>
-      </div>
+      <p className="mx-auto mt-16 max-w-3xl text-center text-2xl font-semibold leading-snug md:text-3xl">
+        Every donation goes directly towards server and other running costs. At this stage, we do not take any donations for ourselves.
+      </p>
+
+      <section className="mt-16 flex flex-col items-start justify-between gap-5 rounded-3xl border border-line p-8 md:flex-row md:items-center">
+        <div>
+          <h2 className="text-xl font-semibold">Can’t donate? You can still help</h2>
+          <p className="mt-1 text-muted">Tell a friend who is always scrolling to find an old photo.</p>
+        </div>
+        <button type="button" className="btn btn-primary shrink-0" onClick={share}>Share Vaku</button>
+        <p role="status" className="text-sm text-muted">{shared}</p>
+      </section>
     </div>
   );
 }
