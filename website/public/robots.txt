@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://vaku.example.com/sitemap.xml

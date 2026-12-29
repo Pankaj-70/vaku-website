@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fa8ff"/><stop offset="1" stop-color="#ffe3c7"/></linearGradient>
+    <linearGradient id="lake" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a63b8"/><stop offset="1" stop-color="#1d2f6b"/></linearGradient>
+  </defs>
+  <rect width="600" height="400" fill="url(#sky)"/>
+  <circle cx="500" cy="80" r="28" fill="#fff6d6"/>
+  <polygon points="0,300 120,170 220,260 330,130 450,250 520,190 600,280 600,332 0,332" fill="#7d93d6"/>
+  <polygon points="330,130 306,170 322,162 334,178 348,160 358,170" fill="#fff"/>
+  <polygon points="120,170 100,198 114,192 124,204 136,190 142,198" fill="#fff"/>
+  <polygon points="0,340 150,205 260,320 400,182 520,300 600,240 600,340" fill="#3c4f9a"/>
+  <polygon points="400,182 378,216 392,210 402,224 416,208 424,216" fill="#fff"/>
+  <rect y="330" width="600" height="70" fill="url(#lake)"/>
+  <g opacity=".35" fill="#fff"><rect x="150" y="345" width="120" height="4" rx="2"/><rect x="340" y="362" width="150" height="4" rx="2"/></g>
+  <g fill="#1f5a45">
+    <polygon points="40,340 62,290 84,340"/><polygon points="50,310 62,272 74,310"/>
+    <polygon points="90,340 108,300 126,340"/><polygon points="520,340 544,284 568,340"/><polygon points="534,306 544,270 556,306"/>
+  </g>
+</svg>
